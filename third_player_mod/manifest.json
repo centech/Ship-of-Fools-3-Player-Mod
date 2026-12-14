@@ -19,84 +19,99 @@
       "size": 30,
       "kind": "t"
     },
-    "local_scene": {
+    "assign_controller": {
       "rva": 58945712,
+      "size": 24,
+      "kind": "t"
+    },
+    "local_scene": {
+      "rva": 58945736,
       "size": 50,
       "kind": "t"
     },
     "join_clone": {
-      "rva": 58945762,
-      "size": 382,
+      "rva": 58945786,
+      "size": 372,
       "kind": "t"
     },
     "third_input_awake": {
-      "rva": 58946144,
+      "rva": 58946158,
       "size": 366,
       "kind": "T"
     },
     "third_spawn": {
-      "rva": 58946510,
+      "rva": 58946524,
       "size": 104,
       "kind": "T"
     },
     "third_reset": {
-      "rva": 58946614,
+      "rva": 58946628,
       "size": 49,
       "kind": "T"
     },
     "third_despawn": {
-      "rva": 58946663,
+      "rva": 58946677,
       "size": 48,
       "kind": "T"
     },
+    "third_character_changed": {
+      "rva": 58946725,
+      "size": 167,
+      "kind": "T"
+    },
     "third_dispatch": {
-      "rva": 58946711,
-      "size": 279,
+      "rva": 58946892,
+      "size": 264,
       "kind": "T"
     },
     "third_save_count": {
-      "rva": 58946990,
+      "rva": 58947156,
       "size": 28,
       "kind": "T"
     },
     "third_inventory_match": {
-      "rva": 58947018,
+      "rva": 58947184,
       "size": 87,
       "kind": "T"
     },
     "third_inventory_update": {
-      "rva": 58947105,
+      "rva": 58947271,
       "size": 514,
       "kind": "T"
     },
     "original_spawn": {
-      "rva": 58947619,
+      "rva": 58947785,
       "size": 10,
       "kind": "T"
     },
     "original_reset": {
-      "rva": 58947629,
+      "rva": 58947795,
       "size": 10,
       "kind": "T"
     },
     "original_despawn": {
-      "rva": 58947639,
+      "rva": 58947805,
       "size": 10,
       "kind": "T"
     },
     "original_input_awake": {
-      "rva": 58947649,
+      "rva": 58947815,
       "size": 10,
       "kind": "T"
     },
     "original_inventory_update": {
-      "rva": 58947659,
+      "rva": 58947825,
       "size": 10,
       "kind": "T"
     },
     "original_inventory_match": {
-      "rva": 58947669,
+      "rva": 58947835,
       "size": 13,
+      "kind": "T"
+    },
+    "original_character_changed": {
+      "rva": 58947848,
+      "size": 10,
       "kind": "T"
     },
     "mod_state": {
@@ -125,102 +140,120 @@
       "unwind": "0104010004420000"
     },
     {
-      "name": "local_scene",
+      "name": "assign_controller",
       "begin": 58945712,
-      "end": 58945762,
+      "end": 58945736,
+      "unwind": "01000000"
+    },
+    {
+      "name": "local_scene",
+      "begin": 58945736,
+      "end": 58945786,
       "unwind": "01000000"
     },
     {
       "name": "join_clone",
-      "begin": 58945762,
-      "end": 58946144,
+      "begin": 58945786,
+      "end": 58946158,
       "unwind": "0112060012011d000930086004c002d0"
     },
     {
       "name": "third_input_awake",
-      "begin": 58946144,
-      "end": 58946510,
+      "begin": 58946158,
+      "end": 58946524,
       "unwind": "01140700146210300f600ec00cd007e002f00000"
     },
     {
       "name": "third_spawn",
-      "begin": 58946510,
-      "end": 58946614,
+      "begin": 58946524,
+      "end": 58946628,
       "unwind": "01090200093202c0"
     },
     {
       "name": "third_reset",
-      "begin": 58946614,
-      "end": 58946663,
+      "begin": 58946628,
+      "end": 58946677,
       "unwind": "0104010004420000"
     },
     {
       "name": "third_despawn",
-      "begin": 58946663,
-      "end": 58946711,
+      "begin": 58946677,
+      "end": 58946725,
       "unwind": "0104010004420000"
     },
     {
+      "name": "third_character_changed",
+      "begin": 58946725,
+      "end": 58946892,
+      "unwind": "01180600185211300d6009c004d002e0"
+    },
+    {
       "name": "third_dispatch",
-      "begin": 58946711,
-      "end": 58946990,
+      "begin": 58946892,
+      "end": 58947156,
       "unwind": "0118070018c2113010600f700b5007c002d00000"
     },
     {
       "name": "third_save_count",
-      "begin": 58946990,
-      "end": 58947018,
+      "begin": 58947156,
+      "end": 58947184,
       "unwind": "0104010004420000"
     },
     {
       "name": "third_inventory_match",
-      "begin": 58947018,
-      "end": 58947105,
+      "begin": 58947184,
+      "end": 58947271,
       "unwind": "01090200093202c0"
     },
     {
       "name": "third_inventory_update",
-      "begin": 58947105,
-      "end": 58947619,
+      "begin": 58947271,
+      "end": 58947785,
       "unwind": "0113090013620f300e600d700c5008c006d004e002f00000"
     },
     {
       "name": "original_spawn",
-      "begin": 58947619,
-      "end": 58947629,
+      "begin": 58947785,
+      "end": 58947795,
       "unwind": "0105020005340100"
     },
     {
       "name": "original_reset",
-      "begin": 58947629,
-      "end": 58947639,
+      "begin": 58947795,
+      "end": 58947805,
       "unwind": "0105030005e003d001600000"
     },
     {
       "name": "original_despawn",
-      "begin": 58947639,
-      "end": 58947649,
+      "begin": 58947805,
+      "end": 58947815,
       "unwind": "0105020005320160"
     },
     {
       "name": "original_input_awake",
-      "begin": 58947649,
-      "end": 58947659,
+      "begin": 58947815,
+      "end": 58947825,
       "unwind": "0105020005320130"
     },
     {
       "name": "original_inventory_update",
-      "begin": 58947659,
-      "end": 58947669,
+      "begin": 58947825,
+      "end": 58947835,
       "unwind": "0105020005340200"
     },
     {
       "name": "original_inventory_match",
-      "begin": 58947669,
-      "end": 58947682,
+      "begin": 58947835,
+      "end": 58947848,
       "unwind": "0108030008012c0001300000"
+    },
+    {
+      "name": "original_character_changed",
+      "begin": 58947848,
+      "end": 58947858,
+      "unwind": "0105020005340100"
     }
   ],
-  "code_sha256": "2eb5ec5e2667b995849824cef27ef3bac61eb9321d2de306d794b539b581cf64",
+  "code_sha256": "7294c6985bd0c66c58a871d2a793c97900f4ddfa5470f7ed672a14a9c16d7c2b",
   "state_sha256": "5a266da15e02edb55d418573ae2dfa57d3fab3846133c8cace443252cf2c3794"
 }

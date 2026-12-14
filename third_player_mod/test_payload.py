@@ -71,6 +71,7 @@ class Game:
             0x6ddf05:lambda:self.original('spawn',5),
             0x911a86:lambda:self.original('reset',6),
             0x6dd4c6:lambda:self.original('despawn',6),
+            0x6dcfe5:lambda:self.original('character_changed',5),
             0x1172ef6:lambda:self.original('input_awake',6),
             0x8ad005:self.inventory_update,
             0x8ac609:self.inventory_match,
@@ -113,7 +114,7 @@ class Game:
         callback=self.callbacks.get(address-self.base)
         if callback:
             # Windows x64: at function entry return address leaves RSP == 8 mod16.
-            if (address-self.base) not in [0x6ddf05,0x911a86,0x6dd4c6,0x1172ef6,0x8ad005,0x8ac609,0x6c6219,0x6c6229,0x6c57ea,0x8ad0be]:
+            if (address-self.base) not in [0x6ddf05,0x911a86,0x6dd4c6,0x6dcfe5,0x1172ef6,0x8ad005,0x8ac609,0x6c6219,0x6c6229,0x6c57ea,0x8ad0be]:
                 assert self.r('rsp')%16==8,hex(address)
                 if not getattr(self,'native_integration',False):self.check_unwind()
             self.native_call_count+=1
@@ -124,6 +125,7 @@ class Game:
         self.saved=saved;self.top_sp=sp
         for reg,v in saved.items():self.setr(reg,v)
         for reg,v in zip(['rcx','rdx','r8','r9'],args):self.setr(reg,v)
+        for i,v in enumerate(args[4:]):self.ptr(sp+0x28+8*i,v)
         rva=name if isinstance(name,int) else MANIFEST['symbols'][name]['rva']
         self.u.emu_start(self.base+rva,self.stop+1,count=50000)
         assert self.r('rip')==self.stop,name
@@ -158,7 +160,7 @@ class Game:
         self.original_calls.append(which)
         # Trampolines have executed the original prologue instructions. Simulate
         # the original function body/epilogue using the actual saved stack slots.
-        if which=='spawn':self.setr('rbx',self.ptr(self.r('rsp')+8))
+        if which in ('spawn','character_changed'):self.setr('rbx',self.ptr(self.r('rsp')+8))
         elif which=='reset':
             for reg in ['r14','r13','rsi']:
                 sp=self.r('rsp');self.setr(reg,self.ptr(sp));self.setr('rsp',sp+8)
@@ -325,6 +327,47 @@ class PayloadTests(unittest.TestCase):
         g.start();self.assertEqual(len(g.spawn_calls),2)
         g.call('third_reset',g.ps,0);self.assertFalse(g.handles)
         g.start();self.assertEqual(len(g.spawn_calls),2);self.assertEqual(g.state(12),-1)
+    def test_clone_follows_character_change(self):
+        g=Game();g.start();g.press(7);clone=g.actors[-1]
+        self.assertEqual(list(g.handles.values()),[clone])
+        # The game moves P3's identity to a free character; its controller comes from P2's number.
+        replacement=g.obj(0x200);g.write(replacement+0x1d,b'\1')
+        g.i32(replacement+0x148,g.controllers[1])
+        g.actors=[g.actor1,g.actor2,replacement]
+        g.call('third_character_changed',g.scene,clone,replacement,1,0)
+        self.assertEqual(g.original_calls[-1],'character_changed')
+        self.assertEqual(list(g.handles.values()),[replacement])
+        self.assertEqual(g.i32(replacement+0x148),7)
+        self.assertIn('[ThirdPlayer] Player three moved to the newly selected character.',g.logs)
+        # P3's gamepad drives the new body; P2 keeps its own and no second clone spawns.
+        inputs=[g.obj(0x40) for _ in range(3)]
+        for id,inp in zip([4,5,7],inputs):g.call('third_dispatch',g.scene,id,inp,0)
+        self.assertEqual([g.ptr(p+0x168) for p in g.actors],inputs)
+        self.assertEqual([g.i32(p+0x148) for p in g.actors],[4,5,7])
+        self.assertEqual(len(g.spawn_calls),1)
+        # Changing again keeps exactly one handle, and reset releases it.
+        third=g.obj(0x200);g.write(third+0x1d,b'\1')
+        g.actors=[g.actor1,g.actor2,third]
+        g.call('third_character_changed',g.scene,replacement,third,1,0)
+        self.assertEqual(list(g.handles.values()),[third])
+        g.call('third_dispatch',g.scene,7,g.obj(0x40),0)
+        self.assertEqual(g.i32(third+0x148),7)
+        g.call('third_reset',g.ps,0);self.assertFalse(g.handles)
+    def test_other_character_changes_leave_clone_alone(self):
+        g=Game();g.start();g.press(7);clone=g.actors[-1]
+        other=g.obj(0x200);g.write(other+0x1d,b'\1')
+        g.call('third_character_changed',g.scene,g.actor2,other,1,0) # P2 changes
+        g.call('third_character_changed',g.scene,g.actor1,other,1,0) # P1 changes
+        self.assertEqual(list(g.handles.values()),[clone])
+        # Without a clone the hook only forwards to the game.
+        g.call('third_despawn',g.scene,0);self.assertFalse(g.handles)
+        g.call('third_character_changed',g.scene,clone,other,1,0)
+        self.assertFalse(g.handles)
+        # A different scene never touches the clone.
+        g.start();g.press(7);clone=g.actors[-1]
+        g.call('third_character_changed',g.obj(0x200),clone,other,1,0)
+        self.assertEqual(list(g.handles.values()),[clone])
+        self.assertEqual(g.original_calls.count('character_changed'),4)
     def test_aslr(self):
         g=Game(base=0x7ffa00000000);g.start();g.press(7)
         self.assertEqual(len(g.spawn_calls),1)

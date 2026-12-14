@@ -37,6 +37,7 @@ extern void original_despawn(void *, void *);
 extern void original_input_awake(void *, void *);
 extern void original_inventory_update(void *, void *);
 extern u8 original_inventory_match(void *, void *, void *);
+extern void original_character_changed(void *, void *, void *, u8, void *);
 
 #define PTR(p, off) (*(void **)((u8 *)(p) + (off)))
 #define BYTE(p, off) (*(u8 *)((u8 *)(p) + (off)))
@@ -219,6 +220,23 @@ void third_reset(void *ps, void *method) {
 void third_despawn(void *scene, void *method) {
     if (mod_state.scene == scene) forget_clone();
     original_despawn(scene, method);
+}
+
+/* NotifyCharacterChanged runs when the game moves a player's identity to a new
+ * body and abandons the old one. The clone shares P2's identity, so P3 changing
+ * character does too: follow the new body or P3's gamepad stays on the old one.
+ */
+void third_character_changed(void *scene, void *previous, void *current,
+                             u8 synchronize, void *method) {
+    void *clone = clone_actor();
+    if (clone && current && previous == clone && mod_state.scene == scene) {
+        u32 old = mod_state.clone_handle;
+        mod_state.clone_handle = API(0x318790, NewHandleFn)(current, 0);
+        if (old) API(0x318770, FreeHandleFn)(old);
+        assign_controller(current);
+        log_message("[ThirdPlayer] Player three moved to the newly selected character.");
+    }
+    original_character_changed(scene, previous, current, synchronize, method);
 }
 
 /* Only InputManager.Tick's gameplay dispatch call is redirected. The original

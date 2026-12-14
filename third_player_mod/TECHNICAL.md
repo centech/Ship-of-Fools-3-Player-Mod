@@ -17,6 +17,11 @@ subscriptions, portrait and items. It resolves the current P2 actor from the liv
 collection, excluding the clone, so changing P2's character does not leave the
 handoff bound to a replaced actor.
 
+When a player steps into a free character, SceneController.ChangeCharacter
+moves that identity to the new body and abandons the old one. The clone shares
+P2's identity, so the NotifyCharacterChanged hook moves the clone's GC handle to
+the new body; otherwise P3's controller would stay on the abandoned one.
+
 Four count reads inside GameState.ToGameData are capped at two. That avoids
 indexing a two-entry blueprint array with the third live actor. The original two
 save slots remain; P3 has no independent persistent inventory. Lighthouse values

@@ -44,4 +44,11 @@ original_inventory_match:
     sub $0x160, %rsp
     jmp image_base + 0x8ac609
 .size original_inventory_match, .-original_inventory_match
+
+.globl original_character_changed
+.type original_character_changed,@function
+original_character_changed:
+    mov %rbx, 8(%rsp)
+    jmp image_base + 0x6dcfe5
+.size original_character_changed, .-original_character_changed
 .section .note.GNU-stack,"",@progbits
