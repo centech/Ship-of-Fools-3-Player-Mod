@@ -5,7 +5,10 @@
 Play local co-op with three people! The third player joins as a copy of player
 two and uses their own gamepad.
 
-**[Download the mod](dist/Ship-of-Fools-3-Player-Mod-0.5.0.zip?raw=true)** · Windows / Steam 1.5.4 · Mod version 0.5.0
+**[Download the mod](dist/Ship-of-Fools-3-Player-Mod-0.5.1.zip?raw=true)** · Windows / Steam 1.5.4 · Mod version 0.5.1
+
+**Updating from 0.5.0?** Close the game and run your current **Uninstall.cmd**
+before extracting the new ZIP.
 
 ## Install
 
@@ -27,7 +30,7 @@ Using After the Storm too? Install **Siren Update 1.2** first, then install the
 - Join two players and choose your characters as usual.
 - Once you're on the island, press a face button on the spare gamepad.
 - The third character appears beside player two. Move apart to see both!
-- Player two can change character on the island!
+- Players two and three can each switch to a free character on the island.
 - Each player has its own inventory!
 
 Use three gamepads, or a keyboard/mouse and two gamepads.
@@ -37,7 +40,7 @@ Use three gamepads, or a keyboard/mouse and two gamepads.
 ## A few things to know
 
 - This is an experimental mod. Character selection and some menus still have
-  only two player slots. Player three starts with player two's chosen character. Player two can change the character on the island.
+  only two player slots. Player three starts with player two's chosen character. You can switch characters after joining.
 - **Player three's items aren't saved separately.** Put valuable items on the
   ship before quitting.
 - This adds a third player for local play. Online play is not supported.

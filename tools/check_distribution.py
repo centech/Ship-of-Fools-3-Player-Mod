@@ -104,7 +104,7 @@ def main():
     for name in ('ship.PNG', 'ship2.PNG'):
         check((ROOT / name).is_file() and ']('+name+')' in (ROOT / 'README.md').read_text(),
               'README screenshot is missing: '+name)
-    print('PASS: release ZIP, file hashes, plan, payload, 11 hooks for both Steam 1.5.4 inputs.')
+    print(f'PASS: release ZIP, file hashes, plan, payload, {len(patch.HOOKS)} hooks for both Steam 1.5.4 inputs.')
     print('No game DLL was needed or bundled.')
 
 

@@ -36,7 +36,7 @@ ship before changing areas or quitting.
 
 ## The installer says my game isn't supported
 
-Version 0.5.0 supports Windows Steam 1.5.4, including After the Storm's Siren
+Version 0.5.1 supports Windows Steam 1.5.4, including After the Storm's Siren
 Update 1.2. If you are still on 1.5.3, use version 0.4.0. Other mods can affect
 compatibility.
 

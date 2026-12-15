@@ -28,6 +28,7 @@ HOOKS = (
     (0x6ddf00, '48895c2408', 'third_spawn', 0xe9),
     (0x911a80, '405641554156', 'third_reset', 0xe9),
     (0x6dd4c0, '40564883ec20', 'third_despawn', 0xe9),
+    (0x6dcfe0, '48895c2408', 'third_character_changed', 0xe9),
     (0x1172ef0, '40534883ec20', 'third_input_awake', 0xe9),
     (0x8eaf0a, 'e87119dfff', 'third_dispatch', 0xe8),
     (0x8ad000, '48895c2410', 'third_inventory_update', 0xe9),

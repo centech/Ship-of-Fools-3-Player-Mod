@@ -17,7 +17,7 @@ python3 third_player_mod/test_payload.py
 python3 tools/check_distribution.py
 ```
 
-Without game files, 16 tests run and 8 game-dependent tests are explicitly skipped.
+Without game files, 18 tests run and 8 game-dependent tests are explicitly skipped.
 GitHub Actions runs the portable checks and checks the Windows refusal paths.
 
 ## Full local checks

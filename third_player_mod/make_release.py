@@ -9,7 +9,7 @@ import re
 import struct
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '0.5.0'
+VERSION = '0.5.1'
 GAME_VERSION = '1.5.4'
 
 

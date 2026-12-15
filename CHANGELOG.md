@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.1
+
+- Fixed player three losing control after changing character.
+
 ## 0.5.0
 
 - Updated the mod for Steam 1.5.4 on Windows.

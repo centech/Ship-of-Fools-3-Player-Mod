@@ -1,5 +1,8 @@
 SHIP OF FOOLS - 3 PLAYER MOD
-Version 0.5.0 | Windows / Steam 1.5.4
+Version 0.5.1 | Windows / Steam 1.5.4
+
+UPDATING FROM 0.5.0
+Close the game and run the old Uninstall.cmd before extracting this ZIP.
 
 INSTALL
 1. Close the game.

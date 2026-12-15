@@ -15,7 +15,7 @@ function Get-BytesHash([byte[]]$Bytes) {
 try {
     $planPath = Join-Path $PSScriptRoot 'release-plan.json'
     $planBytes = [IO.File]::ReadAllBytes($planPath)
-    if ((Get-BytesHash $planBytes) -ne 'be9c71467f2ed48b9a18d72ffe921de2504cfcac27486d1a7598ef85f09d8ee4') {
+    if ((Get-BytesHash $planBytes) -ne '546c97df69998bdd49b1bfe99d25c1f2be59c654c2eb1727263126130c5d4fda') {
         throw 'The download is incomplete or damaged. Please download and extract the mod again.'
     }
     $plan = [Text.Encoding]::UTF8.GetString($planBytes) | ConvertFrom-Json
